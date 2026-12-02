@@ -48,6 +48,9 @@ Create a Django application to display a daily timetable with different time slo
 
 ### Expected Output
 
+![Timetable output screenshot](<Screenshot 2026-12-02 141531.png>)
+![Timetable output screenshot](<Screenshot 2026-12-02 141623.png>)
+
 A webpage displaying the class timetable in a properly formatted HTML table with day-wise time slots, subject names and faculty details.
 
 ### Additional Tasks
