@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Timetable</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --border: #cbd5e1;
+            --text: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin: 0 0 25px;
+            font-size: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        thead th {
+            background: var(--primary);
+            color: #ffffff;
+            text-align: left;
+            padding: 12px 14px;
+            font-weight: 600;
+        }
+
+        thead th:first-child {
+            border-top-left-radius: 6px;
+        }
+
+        thead th:last-child {
+            border-top-right-radius: 6px;
+        }
+
+        tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--primary-light);
+        }
+
+        tbody tr:hover {
+            background: #dbeafe;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .slot {
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px dashed #fca5a5;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 8px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            thead th,
+            tbody td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Class Timetable</h1>
+        <p class="subtitle">Daily timetable with subject and faculty details</p>
+
+        {% if slots %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Time Slot</th>
+                        <th>Subject</th>
+                        <th>Faculty Name</th>
+                        <th>Classroom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for slot in slots %}
+                        <tr>
+                            <td class="day">{{ slot.day }}</td>
+                            <td class="slot">
+                                {{ slot.start_time|time:"h:i A" }} - {{ slot.end_time|time:"h:i A" }}
+                            </td>
+                            <td>{{ slot.subject_name }}</td>
+                            <td>{{ slot.faculty_name }}</td>
+                            <td>{{ slot.classroom|default:"-" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty">No timetable records are available.</div>
+        {% endif %}
+    </div>
+</body>
+</html>
